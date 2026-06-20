@@ -1,0 +1,54 @@
+from ABC import abstractmethod
+class Bibliotecario():
+    def Bibliotecario(self, nombre_empleado: str, codigo_usuario: str):
+            self.nombre_empleado = nombre_empleado
+            self.codigo_usuario = codigo_usuario
+            
+class RegistroAtencion():
+    def __init__(self, codigo: str, alumno: str, recursos: str, bibliotecario: str):
+        self.codigo = self
+        self.alumno = alumno
+        self.recursos = recursos
+        self.bibliotecario = Bibliotecario(nombre_empleado, codigo_usuario)
+        
+class Recursos():
+    def __init__(self, recursos_id: str):
+        self.__recursos_id: _recursos_id
+        
+    def cuentaRecursos(sef, recursos:Recursos):
+        if len(self._recursos) > 4:
+            raise ValueError("Limite de recursos por atencion alcanzados")
+        self._recursos.append(recursos)
+        
+    def RevisionSaldos(self):        
+        if len(self._recursos) > 15:
+            raise ValueError("CUENTA SUSPENDIDA")
+    
+    @property
+    def calculo_multa(self):
+        return tuple(self._recursos)
+    
+class PrestamosLibros(Recursos):
+    def __init__(self, recursos_id):
+        super().__init__(recursos_id)
+        
+    def RetrasoLibro(self, dias: int):
+        self.exceso -= 2.5
+        return self.exceso
+
+class UsoSalaEstudio(Recursos):
+    def __init__(self, recursos_id):
+        super().__init__(recursos_id)
+    def RetrasoSalas(self, horas: int):
+        self.exceso -= (self.exceso* horas)
+        
+    def calculo_multa(self, recursos:Recursos):
+        if isinstance(recursos, PrestamosLibros):
+            return recursos.RetrasoLibro(recursos.exceso)
+        elif isinstance(recursos, UsoSalaEstudio):
+            return recursos.RetrasoSalas(recursos.exceso)
+        else:
+            raise ValueError("Recurso no enontrado")
+        
+        
+        
